@@ -1,0 +1,78 @@
+#include <behaviors.dtsi>
+#include <dt-bindings/zmk/keys.h>
+
+/ {
+    keymap {
+        compatible = "zmk,keymap";
+
+        base_layer {
+            display-name = "Base";
+            bindings = <
+&none  &kp Q  &kp W  &kp E  &kp R  &kp T          &kp Y      &kp U            &kp I      &kp O    &kp P     &none
+&none  &kp A  &kp S  &kp D  &kp F  &kp G          &kp H      &kp J            &kp K      &kp L    &kp SEMI  &none
+&none  &kp Z  &kp X  &kp C  &kp V  &kp B          &kp N      &kp M            &kp COMMA  &kp DOT  &kp FSLH  &none
+                     &mo 1  &mo 3  &lt 6 SPACE    &lt 5 RET  &lt 4 BACKSPACE  &mo 2
+            >;
+        };
+
+        half_right {
+            display-name = "R";
+            bindings = <
+&none  &none     &none     &none      &none      &none    &kp Y  &kp U  &kp I      &kp O    &kp P     &none
+&none  &kp LGUI  &kp LALT  &kp LCTRL  &kp LSHFT  &none    &kp H  &kp J  &kp K      &kp L    &kp SEMI  &none
+&none  &none     &none     &none      &none      &none    &kp N  &kp M  &kp COMMA  &kp DOT  &kp FSLH  &none
+                           &trans     &none      &none    &none  &none  &none
+            >;
+        };
+
+        half_left {
+            display-name = "L";
+            bindings = <
+&none  &kp Q  &kp W  &kp E  &kp R  &kp T    &none  &none     &none     &none      &none      &none
+&none  &kp A  &kp S  &kp D  &kp F  &kp G    &none  &kp LGUI  &kp LALT  &kp LCTRL  &kp LSHFT  &none
+&none  &kp Z  &kp X  &kp C  &kp V  &kp B    &none  &none     &none     &none      &none      &none
+                     &none  &none  &none    &none  &none     &trans
+            >;
+        };
+
+        nav_layer {
+            display-name = "Nav";
+            bindings = <
+&none  &kp ESCAPE  &none      &none      &none      &none    &kp HOME  &kp PG_DN  &kp PG_UP  &kp END    &kp INS   &none
+&none  &kp LGUI    &kp LALT   &kp LCTRL  &kp LSHFT  &none    &kp LEFT  &kp DOWN   &kp UP     &kp RIGHT  &kp CAPS  &none
+&none  &kp LC(Z)   &kp LC(X)  &kp LC(C)  &kp LC(V)  &none    &kp TAB   &none      &none      &none      &none     &none
+                              &none      &trans     &none    &kp RET   &kp BSPC   &kp DEL
+            >;
+        };
+
+        num_layer {
+            display-name = "Num";
+            bindings = <
+&none  &kp LBKT        &kp N7  &kp N8   &kp N9  &kp RBKT     &none      &none      &none     &none     &none  &none
+&none  &kp APOSTROPHE  &kp N4  &kp N5   &kp N6  &kp EQUAL    &kp LSHFT  &kp LCTRL  &kp LALT  &kp LGUI  &none  &none
+&none  &kp GRAVE       &kp N1  &kp N2   &kp N3  &kp BSLH     &none      &none      &none     &none     &none  &none
+                               &kp DOT  &kp N0  &kp MINUS    &none      &trans     &none
+            >;
+        };
+
+        sym_layer {
+            display-name = "Sym";
+            bindings = <
+&none  &kp LBRC           &kp AMPS  &kp ASTRK  &kp LPAR   &kp RBRC     &none      &none      &none     &none     &none  &none
+&none  &kp DOUBLE_QUOTES  &kp DLLR  &kp PRCNT  &kp CARET  &kp PLUS     &kp LSHFT  &kp LCTRL  &kp LALT  &kp LGUI  &none  &none
+&none  &kp TILDE          &kp EXCL  &kp AT     &kp HASH   &kp PIPE     &none      &none      &none     &none     &none  &none
+                                    &kp LPAR   &kp RPAR   &kp UNDER    &trans     &none      &none
+            >;
+        };
+
+        fun_layer {
+            display-name = "Fun";
+            bindings = <
+&none  &kp F12  &kp F7  &kp F8  &kp F9  &kp PSCRN          &none       &kp C_BRI_DN  &kp C_VOL_UP  &kp C_BRI_UP  &none       &none
+&none  &kp F11  &kp F4  &kp F5  &kp F6  &kp SLCK           &kp C_PREV  &kp C_PP      &kp C_VOL_DN  &kp C_NEXT    &kp C_STOP  &none
+&none  &kp F10  &kp F1  &kp F2  &kp F3  &kp PAUSE_BREAK    &none       &kp C_MUTE    &kp C_RW      &kp C_FF      &none       &none
+                        &trans  &trans  &trans             &trans      &trans        &trans
+            >;
+        };
+    };
+};
